@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc Nghiệm Luyện Tập - Giáo Dục Kinh Tế Và Pháp Luật 12</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #f3f5f8;
+      color: #1f2937;
+    }
+    header {
+      background-color: #1d63dc;
+      color: #ffffff;
+      text-align: center;
+      padding: 32px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+    header h1 {
+      font-size: 26px;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .container {
+      max-width: 780px;
+      margin: 36px auto;
+      padding: 0 16px;
+    }
+    .quiz-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-weight: 600;
+      color: #374151;
+    }
+    .score-badge {
+      background: #eef4ff;
+      color: #1d63dc;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+    .question-text {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .option-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      line-height: 1.45;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #1d63dc;
+      background: #f5f8ff;
+    }
+    .option-btn.selected {
+      border-color: #1d63dc;
+      background: #e8f0fe;
+      font-weight: 600;
+    }
+    .option-btn.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .option-btn.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-group {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      background-color: #1d63dc;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .btn:hover {
+      background-color: #154eb3;
+    }
+    .btn:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background-color: #e5e7eb;
+      color: #1f2937;
+    }
+    .btn-secondary:hover {
+      background-color: #d1d5db;
+    }
+    /* Giao diện màn hình chào và nhập tên */
+    #welcome-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .welcome-box {
+      background: #ffffff;
+      color: #333;
+      padding: 25px 30px;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      font-family: sans-serif;
+    }
+    .owner-notice {
+      background: #f0f7ff;
+      border-left: 4px solid #007bff;
+      padding: 12px;
+      margin: 15px 0;
+      text-align: left;
+      font-size: 14px;
+      border-radius: 4px;
+      line-height: 1.5;
+    }
+    .owner-notice p { margin: 4px 0; }
+    .warning-text { color: #d9534f; font-style: italic; font-size: 13px; }
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+    #start-btn {
+      width: 100%;
+      padding: 12px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    #start-btn:hover { background: #218838; }
+    #student-bar {
+      display: none;
+      background: #e9ecef;
+      color: #333;
+      padding: 8px 15px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <!-- Màn hình yêu cầu nhập tên -->
+  <div id="welcome-overlay">
+    <div class="welcome-box">
+      <h2 style="margin-top: 0; color: #0056b3;">LUYỆN TẬP TRẮC NGHIỆM</h2>
+
+      <!-- Thông báo chủ link -->
+      <div class="owner-notice">
+        <p><strong>Biên soạn & Bản quyền:</strong> Hoàng Phạm</p>
+        <p><strong>Liên hệ / Zalo:</strong> 09xx.xxx.xxx</p>
+        <p class="warning-text">⚠️ Link lưu hành nội bộ. Vui lòng không chia sẻ khi chưa được phép.</p>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="student-name" placeholder="Nhập họ và tên của bạn..." autocomplete="off">
+        <input type="text" id="student-class" placeholder="Nhập lớp (VD: 12A1)..." autocomplete="off">
+        <p id="error-msg" style="color: #e74c3c; font-size: 13px; display: none; margin: 5px 0 0 0;">
+          ⚠️ Vui lòng nhập tên để bắt đầu làm bài!
+        </p>
+      </div>
+
+      <button type="button" id="start-btn" onclick="batDauLamBai()">Bắt đầu làm bài</button>
+    </div>
+  </div>
+
+  <!-- Thanh hiển thị tên thí sinh sau khi vào bài -->
+  <div id="student-bar">
+    Thí sinh: <strong id="display-name"></strong> | Lớp: <strong id="display-class"></strong>
+  </div>
+
+  <header>
+    <h1>TRẮC NGHIỆM LUYỆN TẬP</h1>
+    <p>Học tập thông minh - Ôn thi hiệu quả (Giáo dục Kinh tế và Pháp luật 12 - Ôn tập Cuối Học kỳ I)</p>
+  </header>
+
+  <div class="container">
+    <div class="quiz-card">
+      <div class="top-bar">
+        <span id="tienDo">Câu 1 / 119</span>
+        <span class="score-badge" id="diemSo">Đúng: 0 / 119</span>
+      </div>
+
+      <div class="question-text" id="noiDungCauHoi">Đang tải câu hỏi...</div>
+      <div class="options-list" id="danhSachDapAn"></div>
+
+      <div class="controls">
+        <div class="nav-group">
+          <button type="button" class="btn" id="btnTruoc" onclick="cauTruoc()">Câu trước</button>
+          <button type="button" class="btn" id="btnSau" onclick="cauSau()">Câu tiếp theo</button>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="lamLai()">Làm lại từ đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dsCauHoi = [
+      {
+        cauHoi: "Câu 1. Doanh nghiệp đóng góp vào quỹ phòng chống thiên tai, quỹ khuyến học, quỹ vì người nghèo thể hiện hình thức trách nhiệm xã hội nào của doanh nghiệp?",
+        luaChon: [
+          "Kinh tế.",
+          "Đạo đức.",
+          "Nhân văn.",
+          "Pháp lý."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 2. Đâu không phải là một trong bốn chính sách cơ bản của hệ thống an sinh xã hội ở Việt Nam hiện nay?",
+        luaChon: [
+          "Chính sách bảo vệ tài nguyên khoáng sản.",
+          "Chính sách trợ giúp xã hội.",
+          "Chính sách việc làm, thu nhập và giảm nghèo.",
+          "Chính sách bảo hiểm xã hội."
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "Câu 3. Một trong những điều kiện thực hiện ý tưởng kinh doanh mà các chủ thể sản xuất cần phân tích để lập kế hoạch kinh doanh phù hợp là",
+        luaChon: [
+          "thời tiết của 10 năm trước.",
+          "sở thích cá nhân của người thân.",
+          "mối quan hệ họ hàng của đối thủ.",
+          "yếu tố thị trường và khách hàng."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 4. Đối với Nhà nước, chính sách an sinh xã hội có vai trò là",
+        luaChon: [
+          "chính sách tiền tệ để kiềm chế lạm phát.",
+          "biện pháp hành chính nhằm hạn chế tự do kinh doanh.",
+          "nguồn thu ngân sách chủ yếu của quốc gia.",
+          "công cụ quản lý xã hội, giữ vững ổn định chính trị - xã hội."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 5. Nguyên tắc nào dưới đây không đúng khi nói về quản lí thu, chi trong gia đình?",
+        luaChon: [
+          "Xác định rõ mục tiêu tài chính trên cơ sở thu nhập của gia đình.",
+          "Khi thu nhập gia đình giảm sút vẫn giữ nguyên mức chi tiêu xa xi như cũ.",
+          "Tạo lập quỹ dự phòng, tiết kiệm thường xuyên.",
+          "Phân bổ tài chính hợp lí cho các khoản chi tiêu, đặt giới hạn chi tiêu."
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "Câu 6. Tuân thủ các quy định về kinh doanh, đăng ký kinh doanh đúng ngành nghề và thực hiện nghĩa vụ nộp thuế là thể hiện hình thức trách nhiệm xã hội nào của doanh nghiệp?",
+        luaChon: [
+          "Nhân văn.",
+          "Kinh tế.",
+          "Đạo đức.",
+          "Pháp lý."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 7. Công dân kinh doanh đúng ngành, nghề ghi trong giấy chứng nhận đăng kí kinh doanh và thực hiện tốt các quy định về bảo vệ quyền lợi người tiêu dùng là thực hiện trách nhiệm xã hội ở hình thức nào?",
+        luaChon: [
+          "Trách nhiệm đạo đức.",
+          "Trách nhiệm nhân văn.",
+          "Trách nhiệm kinh tế.",
+          "Trách nhiệm pháp lý."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 8. Nội dung nào dưới đây không thể hiện mục tiêu của chính sách an sinh xã hội về giải quyết việc làm, bảo đảm thu nhập và giảm nghèo bền vững?",
+        luaChon: [
+          "Khuyến khích doanh nghiệp tạo ra nhiều việc làm mới.",
+          "Xóa bỏ hoàn toàn sự chênh lệch thu nhập giữa mọi người dân.",
+          "Giảm tỷ lệ người thất nghiệp trong xã hội.",
+          "Cải thiện cuộc sống hộ nghèo, vùng nghèo."
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "Câu 9. Việc hỗ trợ người dân thuộc hộ nghèo, cận nghèo tham gia bảo hiểm y tế từ nguồn ngân sách nhà nước thể hiện chính sách an sinh xã hội nào dưới đây?",
+        luaChon: [
+          "Chính sách phát triển thị trường lao động.",
+          "Chính sách bảo hiểm và trợ giúp xã hội.",
+          "Chính sách tín dụng thương mại.",
+          "Chính sách khuyến khích xuất khẩu lao động."
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "Câu 10. Đối với mỗi quốc gia, an sinh xã hội là một trong những tiêu chí đánh giá sự",
+        luaChon: [
+          "bất công xã hội.",
+          "vi phạm dân quyền.",
+          "tăng trưởng nóng của kinh tế.",
+          "tiến bộ và công bằng xã hội."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 11. Trách nhiệm xã hội của doanh nghiệp không thể hiện ở yếu tố nào dưới đây?",
+        luaChon: [
+          "Đối xử công bằng với người lao động.",
+          "Sản xuất sản phẩm không gây hại cho xã hội và môi trường.",
+          "Sản xuất sản phẩm vì mục tiêu lợi nhuận bằng mọi giá.",
+          "Thực hiện đạo đức kinh doanh."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 12. Nội dung nào dưới đây không phản ánh sự cần thiết phải quản lí thu, chi trong gia đình?",
+        luaChon: [
+          "Nâng cao chất lượng cuộc sống của gia đình.",
+          "Kiểm soát được nguồn thu, chi trong gia đình.",
+          "Tăng thói quen mua sắm tùy hứng theo cảm xúc hằng ngày.",
+          "Dự phòng cho các trường hợp khẩn cấp và tương lai."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 13. Trách nhiệm xã hội của doanh nghiệp bao gồm trách nhiệm",
+        luaChon: [
+          "bắt buộc và cưỡng chế.",
+          "tự nguyện và tự giác.",
+          "bắt buộc và tự giác.",
+          "bắt buộc và tự nguyện."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 14. Trách nhiệm xã hội của doanh nghiệp gắn liền với việc thực hiện những chính sách và việc làm cụ thể mang tính",
+        luaChon: [
+          "tích cực đối với cộng đồng và xã hội.",
+          "tiêu cực, gây cản trở sự phát triển.",
+          "đối phó, hình thức để quảng cáo.",
+          "tạm thời, thời vụ khi có thanh tra."
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "Câu 15. Nội dung nào dưới đây thể hiện trách nhiệm kinh tế của doanh nghiệp?",
+        luaChon: [
+          "Khuyến mại hàng kém chất lượng.",
+          "Xả thải chưa qua xử lý ra môi trường để tiết kiệm chi phí.",
+          "Sản xuất hàng giả để thu lợi nhuận cao.",
+          "Tạo việc làm, thu nhập cho người lao động và cung ứng sản phẩm có chất lượng cho xã hội."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 16. Đối với mỗi doanh nghiệp, việc thực hiện tốt trách nhiệm xã hội sẽ góp phần giúp doanh nghiệp tạo dựng được",
+        luaChon: [
+          "đặc quyền được miễn kiểm tra chất lượng sản phẩm.",
+          "sự phụ thuộc hoàn toàn vào trợ cấp của Nhà nước.",
+          "thương hiệu, uy tín và sự phát triển bền vững.",
+          "vị thế độc quyền tuyệt đối trên thị trường."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 17. Kế hoạch kinh doanh xác định rõ sứ mệnh, tầm nhìn, chiến lược, công việc dự định thực hiện và cách đạt được",
+        luaChon: [
+          "trách nhiệm kinh tế.",
+          "mục tiêu xã hội.",
+          "trách nhiệm xã hội.",
+          "mục tiêu kinh doanh."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 18. Khi các doanh nghiệp thực hiện tốt trách nhiệm pháp lí và đạo đức về bảo vệ môi trường sẽ mang lại ý nghĩa trực tiếp nào cho xã hội?",
+        luaChon: [
+          "Gây khó khăn cho người tiêu dùng trong việc lựa chọn sản phẩm.",
+          "Hạn chế sự phát triển của các ngành công nghiệp xanh.",
+          "Góp phần giảm thiểu ô nhiễm, bảo vệ môi trường sống và sức khỏe cộng đồng.",
+          "Làm tăng chi phí xử lý rác thải cho ngân sách nhà nước."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 19. Đọc thông tin sau: “Là một doanh nghiệp nhỏ ngành dệt may ở một xã thuần nông, doanh nghiệp V đã cung ứng cho thị trường nhiều sản phẩm chất lượng cao. Công ty đã thu hút được những lao động là thanh niên trong xã, đào tạo họ trở thành những người thợ lành nghề, có việc làm và thu nhập ổn định.” Việc làm này thể hiện rõ nhất trách nhiệm nào của doanh nghiệp V?",
+        luaChon: [
+          "Trách nhiệm pháp lý.",
+          "Trách nhiệm nhân văn.",
+          "Trách nhiệm kinh tế.",
+          "Trách nhiệm hành chính."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 20. Đọc thông tin sau: “Doanh nghiệp sản xuất nước giải khát Y đầu tư dây chuyền công nghệ hiện đại, giảm 40% lượng nhựa sử dụng trên mỗi vỏ chai và cam kết thu gom, tái chế bao bì sau sử dụng.” Việc làm này của doanh nghiệp Y thể hiện trách nhiệm nào?",
+        luaChon: [
+          "Trách nhiệm hành chính và trách nhiệm hình sự.",
+          "Trách nhiệm đạo đức và trách nhiệm với môi trường, cộng đồng.",
+          "Trách nhiệm bảo trợ xã hội bắt buộc.",
+          "Trách nhiệm cung cấp dịch vụ công cộng."
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "Câu 21. Thói quen nào sau đây là thói quen chi tiêu tích cực trong gia đình?",
+        luaChon: [
+          "Lập kế hoạch chi tiêu và chỉ mua những đồ dùng thực sự cần thiết.",
+          "Chi tiêu hết toàn bộ thu nhập, không lập quỹ dự phòng.",
+          "Mua sắm tất cả những gì mình thích không cần xem giá.",
+          "Chi tiêu tùy hứng theo cảm xúc nhất thời."
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "Câu 22. Chính sách bảo hiểm xã hội khác với chính sách trợ giúp xã hội ở điểm cơ bản nào dưới đây?",
+        luaChon: [
+          "Bảo hiểm xã hội nhằm mục đích lợi nhuận tối đa, còn trợ giúp xã hội phi lợi nhuận.",
+          "Bảo hiểm xã hội do tư nhân quản lý hoàn toàn, còn trợ giúp xã hội do Nhà nước quản lý.",
+          "Bảo hiểm xã hội chỉ dành cho người nghèo, còn trợ giúp xã hội dành cho mọi người lao động.",
+          "Bảo hiểm xã hội hoạt động trên nguyên tắc có đóng - có hưởng, còn trợ giúp xã hội chủ yếu dựa vào ngân sách nhà nước và nguồn huy động xã hội."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 23. Để vận hành quán cà phê, anh H xác định ngoài chủ quán có 8 nhân viên, chia thành hai ca, phân công rõ nhiệm vụ của tiếp tân, pha chế và phục vụ. Anh H đang phân tích điều kiện thực hiện ý tưởng kinh doanh ở yếu tố nào?",
+        luaChon: [
+          "Yếu tố nhân sự.",
+          "Yếu tố sản phẩm.",
+          "Yếu tố tài chính.",
+          "Yếu tố thị trường."
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "Câu 24. Mục tiêu kinh doanh cần đảm bảo tiêu chí nào dưới đây?",
+        luaChon: [
+          "Khái quát, chung chung, càng cao hơn khả năng càng tốt.",
+          "Dài hạn và không giới hạn thời gian thực hiện.",
+          "Cụ thể, rõ ràng, do lường được, khả thi và có thời hạn.",
+          "Chỉ tập trung vào lợi nhuận, bỏ qua yếu tố pháp luật."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 25. Đọc thông tin sau: “Công ty D chuyên sản xuất máy móc phục vụ nông nghiệp. Từ khi kinh doanh có hiệu quả, công ty luôn chú trọng xử lý rác, khói bụi, nước thải đạt chuẩn. Công ty còn đầu tư xây dựng ba công trình công cộng xanh cho cộng đồng địa phương.” Việc xây dựng ba công trình công cộng cho cộng đồng thể hiện trách nhiệm nào của công ty D?",
+        luaChon: [
+          "Trách nhiệm tài chính.",
+          "Trách nhiệm kinh tế.",
+          "Trách nhiệm nhân văn.",
+          "Trách nhiệm pháp lý."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 26. Kế hoạch kinh doanh là bản phác thảo quá trình kinh doanh của chủ thể trong một khoảng thời gian",
+        luaChon: [
+          "chưa xác định.",
+          "không xác định.",
+          "nhất định.",
+          "mãi mãi."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 27. Nhận thấy tỉnh B có nhu cầu lớn về các sản phẩm gỗ nhân tạo do có nhiều khu công nghiệp lớn chuẩn bị đi vào hoạt động, Công ty A đã quyết định lên kế hoạch mở rộng thị trường sang tỉnh B. Công ty A đã phân tích điều kiện kinh doanh nào dưới đây?",
+        luaChon: [
+          "Điều kiện về nguồn vốn vay.",
+          "Điều kiện về thị trường.",
+          "Điều kiện về nhân sự nội bộ.",
+          "Điều kiện về công nghệ sản xuất."
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "Câu 28. Nhà nước có chính sách hỗ trợ đẩy mạnh xuất khẩu lao động và cho vay vốn ưu đãi để sản xuất kinh doanh là góp phần thực hiện chính sách an sinh xã hội nào dưới đây?",
+        luaChon: [
+          "Chính sách giải quyết việc làm, thu nhập và giảm nghèo.",
+          "Chính sách hỗ trợ thu nhập thụ động.",
+          "Chính sách bảo hiểm xã hội bắt buộc.",
+          "Chính sách trợ giúp xã hội đột xuất."
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "Câu 29. Vai trò của an sinh xã hội đối với sự phát triển kinh tế - xã hội là gì?",
+        luaChon: [
+          "Làm tăng tỷ lệ lạm phát và thất nghiệp tự nhiên trong nền kinh tế.",
+          "Tạo ra sự cạnh tranh không lành mạnh giữa các thành phần kinh tế.",
+          "Xóa bỏ hoàn toàn động lực lao động của người dân trong xã hội.",
+          "Giúp nâng cao hiệu quả quản lí xã hội, góp phần xóa đói giảm nghèo, giảm bất bình đẳng xã hội."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 30. An sinh xã hội là hệ thống các chính sách, chương trình do Nhà nước và các lực lượng xã hội thực hiện nhằm bảo đảm mức sống tối thiểu cho người dân và nâng cao năng lực tự bảo vệ trước những",
+        luaChon: [
+          "hoạt động cạnh tranh thương mại.",
+          "rủi ro, biến cố trong cuộc sống.",
+          "cơ hội đầu tư sinh lời cao.",
+          "nhu cầu hưởng thụ xa xỉ."
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "Câu 31. Đối với đối tượng được hưởng, việc thực hiện tốt chính sách an sinh xã hội đem lại lợi ích nào dưới đây?",
+        luaChon: [
+          "Không cần phải tham gia lao động sản xuất.",
+          "Hưởng thu nhập cao vô điều kiện.",
+          "Được Nhà nước bao cấp toàn bộ đời sống suốt đời.",
+          "Chủ động phòng ngừa, khắc phục và giảm thiểu rủi ro."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 32. Những khoản chi tiêu nhằm mục đích phục vụ sở thích cá nhân, giải trí, giao tiếp xã hội hoặc mua sắm hàng hóa không bắt buộc hằng ngày được gọi là khoản chi tiêu",
+        luaChon: [
+          "cố định bắt buộc.",
+          "thiết yếu.",
+          "không thiết yếu.",
+          "dự phòng khẩn cấp."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 33. Trong hệ thống chính sách an sinh xã hội ở nước ta hiện nay, một trong những chính sách dịch vụ xã hội cơ bản là dịch vụ",
+        luaChon: [
+          "thu đổi ngoại tệ.",
+          "hỗ trợ đầu tư chứng khoán.",
+          "giáo dục tối thiểu.",
+          "du lịch nghỉ dưỡng miễn phí."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 34. Bà H là người cao tuổi sống độc thân, không có lương hưu và không có người có nghĩa vụ phụng dưỡng. Hàng tháng, bà H được nhận khoản trợ cấp xã hội từ ngân sách địa phương và được cấp thẻ bảo hiểm y tế miễn phí. Chính sách này có ý nghĩa gì đối với bà H?",
+        luaChon: [
+          "Chứng tỏ bà H không cần sự quan tâm, giúp đỡ của cộng đồng xung quanh.",
+          "Là khoản vay ưu đãi mà bà H phải hoàn trả lại cho Nhà nước sau này.",
+          "Giúp bà H bảo đảm nhu cầu sinh hoạt tối thiểu, được chăm sóc y tế và ổn định cuộc sống.",
+          "Giúp bà H có nguồn vốn lớn để đầu tư kinh doanh bất động sản."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 35. Đối với nhân viên của mình, việc làm nào dưới đây thể hiện trách nhiệm đạo đức của doanh nghiệp?",
+        luaChon: [
+          "Cắt giảm chế độ bảo hiểm của nhân viên để tăng lợi nhuận.",
+          "Cải thiện môi trường lao động an toàn, thân thiện và đối xử công bằng.",
+          "Phân biệt đối xử giữa các nhân viên trong công ty.",
+          "Tăng giờ làm thêm vượt quy định mà không trả lương."
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "Câu 36. Thực hiện tốt trách nhiệm xã hội sẽ đem lại lợi ích nào dưới đây đối với doanh nghiệp?",
+        luaChon: [
+          "Được miễn toàn bộ các loại thuế nhà nước.",
+          "Xây dựng thương hiệu tích cực, tăng niềm tin với khách hàng.",
+          "Giảm khả năng cạnh tranh trên thị trường.",
+          "Loại bỏ hoàn toàn mọi rủi ro trong kinh doanh."
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "Câu 37. Cửa hàng thực phẩm X thường xuyên tẩy xóa hạn sử dụng trên các sản phẩm sắp hết hạn để bán cho người tiêu dùng nhằm tránh thua lỗ. Hành vi của cửa hàng X cần bị phê phán vì đã vi phạm",
+        luaChon: [
+          "quyền tự do kinh doanh của các đối thủ cạnh tranh.",
+          "trách nhiệm nhân văn và trách nhiệm xã hội tự nguyện.",
+          "quy định về đăng ký thành lập doanh nghiệp tư nhân.",
+          "trách nhiệm pháp lý và trách nhiệm đạo đức trong kinh doanh."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 38. Việc thực hiện trách nhiệm xã hội của doanh nghiệp góp phần mang lại ý nghĩa như thế nào đối với sự phát triển của mỗi quốc gia?",
+        luaChon: [
+          "Gia tăng khủng hoảng kinh tế.",
+          "Làm gia tăng tỷ lệ thất nghiệp.",
+          "Thúc đẩy sự phát triển bền vững của đất nước.",
+          "Gây ra tình trạng lạm phát bất ổn."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 39. Khoản chi nào dưới đây được gọi là khoản chi tiêu thiết yếu trong gia đình?",
+        luaChon: [
+          "Chi tiêu mua sắm trang sức, hàng hiệu xa xỉ.",
+          "Chi tiêu cho các chuyến du lịch nghỉ dưỡng cao cấp ở nước ngoài.",
+          "Chi tiêu cho việc sưu tầm đồ cổ đắt tiền.",
+          "Chi tiêu cho ăn uống, nhà ở, điện nước, y tế, học tập."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 40. Trách nhiệm nhân văn của doanh nghiệp thể hiện ở việc doanh nghiệp",
+        luaChon: [
+          "tích cực tham gia các hoạt động thiện nguyện, nhân đạo, giúp đỡ cộng đồng.",
+          "sản xuất sản phẩm đạt tiêu chuẩn chất lượng đã đăng ký.",
+          "trả lương đầy đủ, đúng hạn cho người lao động theo hợp đồng.",
+          "tuân thủ đầy đủ các quy định của pháp luật về thuế."
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "Câu 41. Nội dung nào dưới đây không thể hiện ý nghĩa của việc thực hiện trách nhiệm xã hội của doanh nghiệp?",
+        luaChon: [
+          "Tạo dựng môi trường làm việc gắn kết cho người lao động.",
+          "Làm giảm sút niềm tin của người tiêu dùng đối với doanh nghiệp.",
+          "Tăng khả năng cạnh tranh và uy tín thương hiệu.",
+          "Thúc đẩy sự phát triển bền vững của đất nước."
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "Câu 42. Đọc thông tin sau: “Sau cơn bão số 3 gây thiệt hại nặng nề tại các tỉnh miền núi phía Bắc, Chính phủ đã quyết định xuất cấp khẩn cấp hàng nghìn tấn gạo dự trữ quốc gia và hỗ trợ kinh phí xây dựng lại nhà ở bị sập đổ cho các hộ dân vùng lũ.” Hoạt động này của Chính phủ thể hiện chính sách nào?",
+        luaChon: [
+          "Chính sách bảo hiểm xã hội tự nguyện.",
+          "Chính sách giải quyết việc làm thành thị.",
+          "Chính sách trợ giúp xã hội đột xuất.",
+          "Chính sách dịch vụ thông tin truyền thông."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 43. Doanh nghiệp tham gia các hoạt động khám chữa bệnh miễn phí, xây dựng nhà tình nghĩa cho gia đình chính sách là thể hiện hình thức trách nhiệm xã hội nào của doanh nghiệp?",
+        luaChon: [
+          "Pháp lý.",
+          "Đạo đức.",
+          "Kinh tế.",
+          "Nhân văn."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 44. Việc thực hiện tốt chính sách an sinh xã hội có vai trò như thế nào đối với sự ổn định chính trị - xã hội?",
+        luaChon: [
+          "Thay thế hoàn toàn vai trò của pháp luật trong quản lý nhà nước.",
+          "Xóa bỏ mọi hình thức sở hữu tư nhân trong nền kinh tế.",
+          "Góp phần giảm bất bình đẳng, củng cố niềm tin của nhân dân và giữ vững trật tự an toàn xã hội.",
+          "Làm gia tăng mâu thuẫn giữa các tầng lớp dân cư trong xã hội."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 45. Nhà nước thực hiện chính sách miễn, giảm học phí và hỗ trợ chi phí học tập cho học sinh, sinh viên dân tộc thiểu số rất ít người, học sinh thuộc hộ nghèo là thực hiện chính sách an sinh xã hội nào?",
+        luaChon: [
+          "Chính sách bảo hiểm thất nghiệp.",
+          "Chính sách phát triển thị trường vốn.",
+          "Chính sách dịch vụ xã hội cơ bản (về giáo dục tối thiểu).",
+          "Chính sách hỗ trợ xuất khẩu lao động."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 46. Nội dung nào dưới đây thể hiện trách nhiệm pháp lý của doanh nghiệp?",
+        luaChon: [
+          "Chấp hành đầy đủ pháp luật về thuế, lao động và bảo vệ môi trường.",
+          "Sử dụng chất cấm trong chế biến thực phẩm để tăng hương vị.",
+          "Thường xuyên nộp chậm thuế.",
+          "Gian lận hồ sơ kê khai thuế."
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "Câu 47. Việc các chủ thể kinh tế thực hiện tốt trách nhiệm xã hội của mình khi kinh doanh sẽ đem lại lợi ích nào dưới đây đối với cộng đồng và xã hội?",
+        luaChon: [
+          "Tạo ra sự độc quyền của các doanh nghiệp lớn.",
+          "Làm giảm vai trò quản lý kinh tế của Nhà nước.",
+          "Góp phần bảo vệ môi trường sống và ổn định đời sống cộng đồng.",
+          "Gia tăng sự phân hóa giàu nghèo trong xã hội."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 48. Công ty K hoạt động hiệu quả, nộp thuế đầy đủ, tạo việc làm ổn định cho 500 công nhân địa phương và thường xuyên trích lợi nhuận xây nhà tình nghĩa. Việc làm của công ty K thể hiện điều gì?",
+        luaChon: [
+          "Công ty K chỉ chú trọng trách nhiệm nhân văn mà xem nhẹ trách nhiệm kinh tế.",
+          "Công ty K đang sử dụng sai mục đích nguồn vốn kinh doanh của cổ đông.",
+          "Công ty K thực hiện toàn diện các hình thức trách nhiệm xã hội của doanh nghiệp.",
+          "Công ty K chỉ thực hiện trách nhiệm bắt buộc mà bỏ qua trách nhiệm tự nguyện."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 49. Nội dung nào dưới đây phản ánh đúng mối quan hệ giữa tăng trưởng kinh tế và thực hiện an sinh xã hội?",
+        luaChon: [
+          "Chỉ cần tập trung tăng trưởng kinh tế, không cần quan tâm đến an sinh xã hội.",
+          "Thực hiện tốt an sinh xã hội sẽ kìm hãm tốc độ tăng trưởng kinh tế.",
+          "Tăng trưởng kinh tế và an sinh xã hội là hai mục tiêu hoàn toàn đối lập, loại trừ lẫn nhau.",
+          "Tăng trưởng kinh tế tạo nguồn lực vật chất để thực hiện an sinh xã hội; an sinh xã hội tốt tạo động lực cho tăng trưởng kinh tế bền vững."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 50. Khi địa phương phát động phong trào quyên góp ủng hộ đồng bào miền Trung bị thiệt hại do bão lũ, học sinh trung học phổ thông có thể tham gia đóng góp cho chính sách an sinh xã hội bằng việc làm nào dưới đây?",
+        luaChon: [
+          "Kêu gọi bạn bè nghỉ học để đi cứu trợ trực tiếp tại vùng lũ.",
+          "Chỉ tham gia đóng góp khi được nhận phần thưởng từ nhà trường.",
+          "Vay tiền ngân hàng để ủng hộ với số tiền thật lớn.",
+          "Trích một phần tiền tiết kiệm cá nhân để ủng hộ qua nhà trường."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 51. Gia đình bạn B đặt ra mục tiêu sau 3 tháng mua một chiếc xe đạp điện chuẩn bị cho em gái vào học trung học phổ thông, sau 3 năm tích luỹ được một khoản tiền cho anh trai vào học đại học, sau 10 năm sẽ mua được một căn chung cư. Mục tiêu mua xe đạp điện sau 3 tháng thuộc loại mục tiêu tài chính nào?",
+        luaChon: [
+          "Mục tiêu trung hạn.",
+          "Mục tiêu vô thời hạn.",
+          "Mục tiêu dài hạn.",
+          "Mục tiêu ngắn hạn."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 52. Doanh nghiệp sản xuất hàng giả, hàng kém chất lượng là đã vi phạm trực tiếp hình thức trách nhiệm xã hội nào của doanh nghiệp?",
+        luaChon: [
+          "Trách nhiệm nhân văn và trách nhiệm từ thiện.",
+          "Trách nhiệm tài chính và trách nhiệm tín dụng.",
+          "Trách nhiệm công ích và trách nhiệm xã hội.",
+          "Trách nhiệm pháp lý và trách nhiệm đạo đức."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 53. Khi phân tích yếu tố nhân sự để thực hiện ý tưởng kinh doanh, chủ thể không cần phải phân tích nội dung nào dưới đây?",
+        luaChon: [
+          "Số lượng nhân sự cần thiết.",
+          "Chất lượng, trình độ nhân sự.",
+          "Quan hệ họ hàng của nhân sự với đối thủ.",
+          "Kỹ năng, chuyên môn nghiệp vụ."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 54. Ý tưởng kinh doanh là những suy nghĩ, hành động sáng tạo, có tính khả thi, có thể đem lại lợi nhuận trong hoạt động",
+        luaChon: [
+          "thể thao phong trào.",
+          "kinh doanh.",
+          "nhân đạo.",
+          "văn nghệ."
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "Câu 55. Chính sách bảo trợ xã hội bao gồm các chính sách trợ giúp xã hội thường xuyên tại cộng đồng cho đối tượng nào dưới đây?",
+        luaChon: [
+          "Mọi công dân đủ 18 tuổi trở lên có năng lực hành vi dân sự đầy đủ.",
+          "Những người có thu nhập cao nhưng gặp rủi ro trong đầu tư chứng khoán.",
+          "Tất cả người lao động đang làm việc trong các doanh nghiệp nhà nước.",
+          "Người có hoàn cảnh đặc biệt khó khăn, không có khả năng tự lo cuộc sống."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 56. Trong hệ thống chính sách an sinh xã hội ở nước ta hiện nay, chính sách trợ giúp xã hội bao gồm",
+        luaChon: [
+          "bảo hiểm xã hội bắt buộc và bảo hiểm xã hội tự nguyện.",
+          "bảo hiểm y tế hộ gia đình và bảo hiểm thất nghiệp.",
+          "tín dụng thương mại và đầu tư chứng khoán.",
+          "trợ giúp xã hội thường xuyên và trợ giúp xã hội đột xuất."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 57. Nội dung cơ bản của một bản kế hoạch kinh doanh gồm một chuỗi các biện pháp, cách thức của chủ thể kinh doanh nhằm đạt được hiệu quả tối ưu được gọi là",
+        luaChon: [
+          "kế hoạch tài chính.",
+          "chiến lược đàm phán.",
+          "kế hoạch sản xuất.",
+          "chiến lược kinh doanh."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 58. Đọc thông tin sau: “Chính phủ đã ban hành Chiến lược quốc gia cấp nước sạch và vệ sinh nông thôn đến năm 2030, tầm nhìn đến năm 2045, với mục tiêu đảm bảo người dân nông thôn được quyền tiếp cận sử dụng dịch vụ cấp nước sạch công bằng, thuận lợi, an toàn với chi phí hợp lý.” Chương trình này thuộc nội dung của chính sách nào trong hệ thống an sinh xã hội?",
+        luaChon: [
+          "Chính sách bảo hiểm thất nghiệp.",
+          "Chính sách giải quyết việc làm.",
+          "Chính sách dịch vụ xã hội cơ bản.",
+          "Chính sách trợ giúp đột xuất."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 59. Một cơ sở sản xuất bánh kẹo nhập nguyên liệu không rõ nguồn gốc, quá hạn sử dụng để chế biến bán ra thị trường dịp Tết. Nếu là người tiêu dùng phát hiện ra sự việc này, em nên làm gì?",
+        luaChon: [
+          "Mua về sử dụng vì giá rẻ hơn nhiều so với hàng chính hãng.",
+          "Im lặng bỏ qua vì cho rằng việc đó không liên quan đến mình.",
+          "Không mua sản phẩm và báo ngay cho cơ quan chức năng có thẩm quyền xử lý.",
+          "Mua lại số bánh kẹo đó để bán lại cho người khác kiếm lời."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 60. Nội dung nào dưới đây không phản ánh vai trò của chính sách an sinh xã hội?",
+        luaChon: [
+          "Đảm bảo cuộc sống tối thiểu cho người dân khi gặp rủi ro.",
+          "Khuyến khích người dân ỷ lại, trông chờ vào sự trợ cấp của Nhà nước.",
+          "Hạn chế và khắc phục hậu quả của những biến cố xã hội.",
+          "Thúc đẩy kinh tế - xã hội phát triển ổn định, bền vững."
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "Câu 61. Khi mở quán cà phê, anh Q đặt mục tiêu phục vụ ít nhất 100 khách/ngày; doanh thu đạt khoảng 180 triệu đồng/tháng, sau 3 tháng hoạt động quán thu hồi đủ vốn và bắt đầu có lợi nhuận. Anh Q đã thực hiện bước nào trong quy trình lập kế hoạch kinh doanh?",
+        luaChon: [
+          "Xác định ý tưởng kinh doanh.",
+          "Tuyển dụng và đào tạo nhân sự.",
+          "Đánh giá rủi ro tiềm ẩn.",
+          "Xác định mục tiêu kinh doanh."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 62. Khi phân tích yếu tố về thị trường để lập kế hoạch kinh doanh, các chủ thể cần phân tích nội dung nào dưới đây?",
+        luaChon: [
+          "Quy mô thị trường, xu hướng tiêu dùng và đối thủ cạnh tranh.",
+          "Số lượng thành viên trong gia đình của từng khách hàng.",
+          "Các quy định về thuế xuất nhập khẩu của các nước không liên quan.",
+          "Lịch sử hình thành của các ngân hàng thương mại."
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "Câu 63. Anh M là công nhân tại một khu công nghiệp, không may bị tai nạn lao động dẫn đến suy giảm khả năng lao động 35%. Nhờ tham gia bảo hiểm xã hội bắt buộc, anh M được quỹ bảo hiểm chi trả chế độ trợ cấp tai nạn lao động và chi phí điều trị. Trường hợp của anh M phản ánh vai trò nào của an sinh xã hội?",
+        luaChon: [
+          "Giúp anh M làm giàu nhanh chóng mà không cần tiếp tục lao động.",
+          "Tạo ra sự bất bình đẳng giữa các công nhân trong cùng phân xưởng.",
+          "Hỗ trợ người lao động khắc phục rủi ro, ổn định thu nhập và cuộc sống.",
+          "Chứng minh doanh nghiệp không còn trách nhiệm gì với người lao động."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 64. Phát biểu nào dưới đây không đúng khi nói về sự cần thiết của việc lập kế hoạch kinh doanh?",
+        luaChon: [
+          "Giúp chủ thể kinh doanh xác định được mục tiêu và chiến lược kinh doanh.",
+          "Giúp chủ thể kinh doanh nắm bắt tình hình thực tế và đưa ra định hướng tương lai.",
+          "Giúp chủ thể kinh doanh chủ động thực hiện và điều chỉnh kế hoạch.",
+          "Lập kế hoạch kinh doanh chỉ cần thiết với các chủ thể bắt đầu khởi nghiệp, không cần với doanh nghiệp lớn."
+        ],
+        dapAnDung: 3
+      },
+      {
+        cauHoi: "Câu 65. Điểm giống nhau cơ bản giữa chính sách bảo hiểm xã hội và chính sách trợ giúp xã hội là đều hướng tới mục tiêu",
+        luaChon: [
+          "bảo vệ, hỗ trợ người dân vượt qua rủi ro, ổn định cuộc sống và bảo đảm công bằng xã hội.",
+          "chỉ áp dụng cho người lao động làm việc trong khu vực nhà nước.",
+          "bắt buộc mọi công dân phải đóng phí hàng tháng như nhau.",
+          "kinh doanh dịch vụ tài chính để tìm kiếm lợi nhuận cho ngân sách."
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "Câu 66. Nội dung nào dưới đây thể hiện trách nhiệm đạo đức của doanh nghiệp khi tiến hành kinh doanh?",
+        luaChon: [
+          "Ép buộc người lao động làm việc trong môi trường độc hại không bảo hộ.",
+          "Khai thác cạn kiệt tài nguyên thiên nhiên để giảm giá thành.",
+          "Không bán hàng kém chất lượng, đối xử công bằng với người lao động.",
+          "Đầu cơ tích trữ hàng hóa gây khan hiếm giả tạo trên thị trường."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 67. Nội dung nào sau đây nói về bản chất của an sinh xã hội?",
+        luaChon: [
+          "Là các hoạt động từ thiện tự phát của các tổ chức phi chính phủ nước ngoài.",
+          "Chỉ hỗ trợ tài chính cho những người giàu có khi gặp rủi ro trong kinh doanh.",
+          "Tạo ra lưới an toàn gồm nhiều tầng, nhiều lớp cho tất cả các thành viên xã hội trong trường hợp bị giảm, mất thu nhập hay gặp phải rủi ro khác.",
+          "Là chính sách cấp phát toàn bộ lương thực miễn phí cho mọi công dân."
+        ],
+        dapAnDung: 2
+      },
+      {
+        cauHoi: "Câu 68. Chương trình mục tiêu quốc gia về giảm nghèo bền vững tập trung vào hoạt động nào sau đây?",
+        luaChon: [
+          "Cấm người dân vùng nghèo di chuyển đi nơi khác làm ăn.",
+          "Phát triển kinh tế - xã hội ở vùng nghèo, hỗ trợ sinh kế để người dân tự vươn lên thoát nghèo.",
+          "Xây dựng biệt thự miễn phí cho tất cả người lao động nhập cư.",
+          "Phát tiền mặt hàng tháng suốt đời cho tất cả người dân ở khu vực nông thôn."
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "Câu 69. Doanh nghiệp C kinh doanh thủy hải sản đã phát động phong trào “Vì miền Trung thân yêu”, quyên góp tiền ủng hộ đồng bào bị lũ lụt. Hành động này của doanh nghiệp C mang lại ý nghĩa gì?",
+        luaChon: [
+          "Góp phần chia sẻ khó khăn với cộng đồng và lan tỏa tinh thần nhân ái.",
+          "Làm giảm năng suất lao động của cán bộ nhân viên công ty.",
+          "Là hành vi bắt buộc theo quy định của Luật Doanh nghiệp.",
+          "Giúp doanh nghiệp C trốn tránh nghĩa vụ nộp thuế thu nhập."
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "Câu 70. Đọc thông tin sau: “Tỉnh K triển khai đồng bộ chính sách tín dụng ưu đãi cho hộ nghèo, mở các lớp đào tạo nghề ngắn hạn cho lao động nông thôn và hỗ trợ thẻ bảo hiểm y tế miễn phí cho đồng bào dân tộc thiểu số vùng đặc biệt khó khăn.” Việc làm của tỉnh K đã thực hiện kết hợp những chính sách an sinh xã hội nào?",
+        luaChon: [
+          "Chính sách việc làm, giảm nghèo và chính sách bảo hiểm, dịch vụ xã hội.",
+          "Chính sách quy hoạch đô thị và chính sách phát triển du lịch.",
+          "Chính sách đối ngoại và chính sách bảo vệ an ninh biên giới.",
+          "Chính sách xuất nhập khẩu và chính sách tiền tệ quốc gia."
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "Câu 71. Chính sách dịch vụ xã hội cơ bản nhằm bảo đảm cho người dân được tiếp cận ở mức tối thiểu các dịch vụ thiết yếu nào dưới đây?",
+        luaChon: [
+          "Giáo dục, y tế, nhà ở, nước sạch và thông tin.",
+          "Dịch vụ vận tải hàng không và nghỉ dưỡng.",
+          "Dịch vụ tư vấn đầu tư tài chính và bất động sản.",
+          "Du lịch quốc tế, giải trí cao cấp và thời trang."
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 1. Đọc đoạn thông tin sau:\n“Đầu năm, vợ chồng anh A thống nhất đặt mục tiêu mỗi tháng sẽ dành 60% thu nhập cho các chi tiêu thiết yếu, tiết kiệm 20% thu nhập gia đình để có đủ tiền mua xe máy mới cho vợ. Tuy nhiên, hai tháng nay anh A bị mất việc, thu nhập gia đình giảm sút. Để phụ giúp gia đình trong thời gian chưa đi làm trở lại, anh A đã tham gia chạy xe ôm công nghệ đồng thời nhận giao hàng cho một số cửa hàng trên địa bàn. Nhờ đó, sau một năm vợ chồng anh A đã hoàn thành mục tiêu mua xe.”\n\nÝ a) Quản lí thu, chi trong gia đình giúp các thành viên chủ động ứng phó với các tình huống rủi ro tài chính như mất việc làm.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 1 (tiếp). Đọc đoạn thông tin sau:\n“Đầu năm, vợ chồng anh A thống nhất đặt mục tiêu mỗi tháng sẽ dành 60% thu nhập cho các chi tiêu thiết yếu, tiết kiệm 20% thu nhập gia đình để có đủ tiền mua xe máy mới cho vợ. Tuy nhiên, hai tháng nay anh A bị mất việc, thu nhập gia đình giảm sút. Để phụ giúp gia đình trong thời gian chưa đi làm trở lại, anh A đã tham gia chạy xe ôm công nghệ đồng thời nhận giao hàng cho một số cửa hàng trên địa bàn. Nhờ đó, sau một năm vợ chồng anh A đã hoàn thành mục tiêu mua xe.”\n\nÝ b) Việc vợ chồng anh A phân chia tỉ lệ 60% thu nhập cho chi tiêu thiết yếu và 20% cho tiết kiệm là bước thống nhất tỉ lệ phân chia các khoản chi.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 1 (tiếp). Đọc đoạn thông tin sau:\n“Đầu năm, vợ chồng anh A thống nhất đặt mục tiêu mỗi tháng sẽ dành 60% thu nhập cho các chi tiêu thiết yếu, tiết kiệm 20% thu nhập gia đình để có đủ tiền mua xe máy mới cho vợ. Tuy nhiên, hai tháng nay anh A bị mất việc, thu nhập gia đình giảm sút. Để phụ giúp gia đình trong thời gian chưa đi làm trở lại, anh A đã tham gia chạy xe ôm công nghệ đồng thời nhận giao hàng cho một số cửa hàng trên địa bàn. Nhờ đó, sau một năm vợ chồng anh A đã hoàn thành mục tiêu mua xe.”\n\nÝ c) Tiền thu nhập từ việc chạy xe ôm và giao hàng của anh A là nguồn thu nhập thụ động của gia đình.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 1 (tiếp). Đọc đoạn thông tin sau:\n“Đầu năm, vợ chồng anh A thống nhất đặt mục tiêu mỗi tháng sẽ dành 60% thu nhập cho các chi tiêu thiết yếu, tiết kiệm 20% thu nhập gia đình để có đủ tiền mua xe máy mới cho vợ. Tuy nhiên, hai tháng nay anh A bị mất việc, thu nhập gia đình giảm sút. Để phụ giúp gia đình trong thời gian chưa đi làm trở lại, anh A đã tham gia chạy xe ôm công nghệ đồng thời nhận giao hàng cho một số cửa hàng trên địa bàn. Nhờ đó, sau một năm vợ chồng anh A đã hoàn thành mục tiêu mua xe.”\n\nÝ d) Khi thu nhập bị giảm sút do mất việc, việc anh A chủ động tìm thêm việc làm tạm thời để tăng nguồn thu là giải pháp tích cực giúp gia đình đạt được mục tiêu tài chính.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 2. Đọc đoạn thông tin sau:\n“Doanh nghiệp C kinh doanh trong ngành hàng xuất khẩu thuỷ hải sản. Doanh nghiệp quan tâm tạo việc làm thường xuyên cho người lao động với mức lương, thưởng xứng đáng và xây dựng môi trường lao động an toàn, thông thoáng. Sản phẩm của doanh nghiệp luôn bảo đảm chất lượng theo cam kết nên khách hàng rất tin tưởng. Nhiều năm qua, công ty thường xuyên quyên góp từ thiện giúp đỡ nhân dân các vùng gặp thiên tai, hoạn nạn.”\n\nÝ a) Nhờ thực hiện hài hòa các hình thức trách nhiệm xã hội, doanh nghiệp C đã xây dựng được niềm tin vững chắc với người lao động, khách hàng và cộng đồng.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 2 (tiếp). Đọc đoạn thông tin sau:\n“Doanh nghiệp C kinh doanh trong ngành hàng xuất khẩu thuỷ hải sản. Doanh nghiệp quan tâm tạo việc làm thường xuyên cho người lao động với mức lương, thưởng xứng đáng và xây dựng môi trường lao động an toàn, thông thoáng. Sản phẩm của doanh nghiệp luôn bảo đảm chất lượng theo cam kết nên khách hàng rất tin tưởng. Nhiều năm qua, công ty thường xuyên quyên góp từ thiện giúp đỡ nhân dân các vùng gặp thiên tai, hoạn nạn.”\n\nÝ b) Sản phẩm luôn bảo đảm chất lượng theo cam kết với khách hàng là biểu hiện của trách nhiệm đạo đức.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 2 (tiếp). Đọc đoạn thông tin sau:\n“Doanh nghiệp C kinh doanh trong ngành hàng xuất khẩu thuỷ hải sản. Doanh nghiệp quan tâm tạo việc làm thường xuyên cho người lao động với mức lương, thưởng xứng đáng và xây dựng môi trường lao động an toàn, thông thoáng. Sản phẩm của doanh nghiệp luôn bảo đảm chất lượng theo cam kết nên khách hàng rất tin tưởng. Nhiều năm qua, công ty thường xuyên quyên góp từ thiện giúp đỡ nhân dân các vùng gặp thiên tai, hoạn nạn.”\n\nÝ c) Tạo việc làm thường xuyên với mức lương, thưởng xứng đáng thể hiện trách nhiệm kinh tế của doanh nghiệp C.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 2 (tiếp). Đọc đoạn thông tin sau:\n“Doanh nghiệp C kinh doanh trong ngành hàng xuất khẩu thuỷ hải sản. Doanh nghiệp quan tâm tạo việc làm thường xuyên cho người lao động với mức lương, thưởng xứng đáng và xây dựng môi trường lao động an toàn, thông thoáng. Sản phẩm của doanh nghiệp luôn bảo đảm chất lượng theo cam kết nên khách hàng rất tin tưởng. Nhiều năm qua, công ty thường xuyên quyên góp từ thiện giúp đỡ nhân dân các vùng gặp thiên tai, hoạn nạn.”\n\nÝ d) Việc quyên góp từ thiện giúp đỡ nhân dân vùng thiên tai là trách nhiệm pháp lí bắt buộc đối với mọi doanh nghiệp xuất khẩu.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 3. Đọc đoạn thông tin sau:\n“Vợ chồng anh N có tổng thu nhập 25 triệu đồng/tháng. Để tiết kiệm tiền mua ô tô sau 4 năm, anh chị thống nhất quy tắc chi tiêu: ghi chép đầy đủ mọi khoản thu chi, chỉ mua sắm theo danh sách đã lập sẵn, đặt giới hạn chi tiêu cho từng tuần và trích 25% thu nhập ngay khi nhận lương để gửi tiết kiệm, 10% vào quỹ dự phòng ốm đau.”\n\nÝ a) Chỉ mua sắm theo danh sách đã lập sẵn là biểu hiện của thói quen chi tiêu tùy hứng, thiếu kế hoạch.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 3 (tiếp). Đọc đoạn thông tin sau:\n“Vợ chồng anh N có tổng thu nhập 25 triệu đồng/tháng. Để tiết kiệm tiền mua ô tô sau 4 năm, anh chị thống nhất quy tắc chi tiêu: ghi chép đầy đủ mọi khoản thu chi, chỉ mua sắm theo danh sách đã lập sẵn, đặt giới hạn chi tiêu cho từng tuần và trích 25% thu nhập ngay khi nhận lương để gửi tiết kiệm, 10% vào quỹ dự phòng ốm đau.”\n\nÝ b) Trích lập quỹ dự phòng ốm đau là việc làm cần thiết trong quản lí thu, chi gia đình.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 3 (tiếp). Đọc đoạn thông tin sau:\n“Vợ chồng anh N có tổng thu nhập 25 triệu đồng/tháng. Để tiết kiệm tiền mua ô tô sau 4 năm, anh chị thống nhất quy tắc chi tiêu: ghi chép đầy đủ mọi khoản thu chi, chỉ mua sắm theo danh sách đã lập sẵn, đặt giới hạn chi tiêu cho từng tuần và trích 25% thu nhập ngay khi nhận lương để gửi tiết kiệm, 10% vào quỹ dự phòng ốm đau.”\n\nÝ c) Mục tiêu mua ô tô sau 4 năm của vợ chồng anh N là mục tiêu tài chính dài hạn.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 3 (tiếp). Đọc đoạn thông tin sau:\n“Vợ chồng anh N có tổng thu nhập 25 triệu đồng/tháng. Để tiết kiệm tiền mua ô tô sau 4 năm, anh chị thống nhất quy tắc chi tiêu: ghi chép đầy đủ mọi khoản thu chi, chỉ mua sắm theo danh sách đã lập sẵn, đặt giới hạn chi tiêu cho từng tuần và trích 25% thu nhập ngay khi nhận lương để gửi tiết kiệm, 10% vào quỹ dự phòng ốm đau.”\n\nÝ d) Việc trích tiền tiết kiệm ngay khi nhận lương và đặt giới hạn chi tiêu hàng tuần là giải pháp hiệu quả giúp gia đình anh N kiểm soát chi tiêu và đạt được mục tiêu tài chính.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 4. Đọc đoạn thông tin sau:\n“Nhận thấy quê hương mình rất phong phú về các loại thảo mộc và nhu cầu thị trường về dòng sản phẩm thiên nhiên ngày càng tăng lên, anh H đã xây dựng kế hoạch kinh doanh mĩ phẩm chiết xuất từ thiên nhiên. Sau khi đánh giá những thuận lợi và khó khăn về nguồn nguyên liệu, vốn, nhân lực, anh H nhận thấy kế hoạch kinh doanh của mình có tính khả thi cao. Nhờ xây dựng kế hoạch kinh doanh tốt, đánh giá đúng cơ hội, đối tượng khách hàng tiềm năng nên việc kinh doanh của anh H đã đạt được những thành công ban đầu.”\n\nÝ a) Việc khai thác thế mạnh nguyên liệu thảo mộc tại địa phương giúp anh H tạo ra lợi thế cạnh tranh cho sản phẩm của mình.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 4 (tiếp). Đọc đoạn thông tin sau:\n“Nhận thấy quê hương mình rất phong phú về các loại thảo mộc và nhu cầu thị trường về dòng sản phẩm thiên nhiên ngày càng tăng lên, anh H đã xây dựng kế hoạch kinh doanh mĩ phẩm chiết xuất từ thiên nhiên. Sau khi đánh giá những thuận lợi và khó khăn về nguồn nguyên liệu, vốn, nhân lực, anh H nhận thấy kế hoạch kinh doanh của mình có tính khả thi cao. Nhờ xây dựng kế hoạch kinh doanh tốt, đánh giá đúng cơ hội, đối tượng khách hàng tiềm năng nên việc kinh doanh của anh H đã đạt được những thành công ban đầu.”\n\nÝ b) Tính sáng tạo và tính khả thi là hai đặc điểm quan trọng của một ý tưởng kinh doanh tốt.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 4 (tiếp). Đọc đoạn thông tin sau:\n“Nhận thấy quê hương mình rất phong phú về các loại thảo mộc và nhu cầu thị trường về dòng sản phẩm thiên nhiên ngày càng tăng lên, anh H đã xây dựng kế hoạch kinh doanh mĩ phẩm chiết xuất từ thiên nhiên. Sau khi đánh giá những thuận lợi và khó khăn về nguồn nguyên liệu, vốn, nhân lực, anh H nhận thấy kế hoạch kinh doanh của mình có tính khả thi cao. Nhờ xây dựng kế hoạch kinh doanh tốt, đánh giá đúng cơ hội, đối tượng khách hàng tiềm năng nên việc kinh doanh của anh H đã đạt được những thành công ban đầu.”\n\nÝ c) Việc anh H nhận thấy nhu cầu thị trường về sản phẩm thiên nhiên tăng lên là bước lập báo cáo tài chính dự kiến.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 4 (tiếp). Đọc đoạn thông tin sau:\n“Nhận thấy quê hương mình rất phong phú về các loại thảo mộc và nhu cầu thị trường về dòng sản phẩm thiên nhiên ngày càng tăng lên, anh H đã xây dựng kế hoạch kinh doanh mĩ phẩm chiết xuất từ thiên nhiên. Sau khi đánh giá những thuận lợi và khó khăn về nguồn nguyên liệu, vốn, nhân lực, anh H nhận thấy kế hoạch kinh doanh của mình có tính khả thi cao. Nhờ xây dựng kế hoạch kinh doanh tốt, đánh giá đúng cơ hội, đối tượng khách hàng tiềm năng nên việc kinh doanh của anh H đã đạt được những thành công ban đầu.”\n\nÝ d) Một trong những nội dung cơ bản của bản kế hoạch kinh doanh là phân tích các điều kiện thực hiện ý tưởng kinh doanh.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 5. Đọc đoạn thông tin sau:\n“Thực hiện Chương trình mục tiêu quốc gia giảm nghèo bền vững, nhiều địa phương đã triển khai đồng bộ các dự án hỗ trợ phát triển sản xuất, đa dạng hóa sinh kế, nhân rộng mô hình giảm nghèo hiệu quả. Người dân thuộc hộ nghèo, cận nghèo được tập huấn kỹ thuật chăn nuôi, trồng trọt, tiếp cận nguồn vốn vay ưu đãi từ Ngân hàng Chính sách xã hội để tự tạo việc làm, tăng thu nhập và vươn lên thoát nghèo bền vững.”\n\nÝ a) Bên cạnh sự hỗ trợ của Nhà nước, bản thân các hộ nghèo cần nỗ lực học hỏi, sử dụng vốn vay đúng mục đích để cải thiện cuộc sống.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 5 (tiếp). Đọc đoạn thông tin sau:\n“Thực hiện Chương trình mục tiêu quốc gia giảm nghèo bền vững, nhiều địa phương đã triển khai đồng bộ các dự án hỗ trợ phát triển sản xuất, đa dạng hóa sinh kế, nhân rộng mô hình giảm nghèo hiệu quả. Người dân thuộc hộ nghèo, cận nghèo được tập huấn kỹ thuật chăn nuôi, trồng trọt, tiếp cận nguồn vốn vay ưu đãi từ Ngân hàng Chính sách xã hội để tự tạo việc làm, tăng thu nhập và vươn lên thoát nghèo bền vững.”\n\nÝ b) Việc giúp người nghèo tự tạo việc làm và nâng cao năng lực sản xuất sẽ giúp họ thoát nghèo một cách chủ động, bền vững.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 5 (tiếp). Đọc đoạn thông tin sau:\n“Thực hiện Chương trình mục tiêu quốc gia giảm nghèo bền vững, nhiều địa phương đã triển khai đồng bộ các dự án hỗ trợ phát triển sản xuất, đa dạng hóa sinh kế, nhân rộng mô hình giảm nghèo hiệu quả. Người dân thuộc hộ nghèo, cận nghèo được tập huấn kỹ thuật chăn nuôi, trồng trọt, tiếp cận nguồn vốn vay ưu đãi từ Ngân hàng Chính sách xã hội để tự tạo việc làm, tăng thu nhập và vươn lên thoát nghèo bền vững.”\n\nÝ c) Hỗ trợ vốn vay ưu đãi và tập huấn kỹ thuật sản xuất thuộc chính sách việc làm, thu nhập và giảm nghèo.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 5 (tiếp). Đọc đoạn thông tin sau:\n“Thực hiện Chương trình mục tiêu quốc gia giảm nghèo bền vững, nhiều địa phương đã triển khai đồng bộ các dự án hỗ trợ phát triển sản xuất, đa dạng hóa sinh kế, nhân rộng mô hình giảm nghèo hiệu quả. Người dân thuộc hộ nghèo, cận nghèo được tập huấn kỹ thuật chăn nuôi, trồng trọt, tiếp cận nguồn vốn vay ưu đãi từ Ngân hàng Chính sách xã hội để tự tạo việc làm, tăng thu nhập và vươn lên thoát nghèo bền vững.”\n\nÝ d) Giảm nghèo bền vững nghĩa là Nhà nước chỉ cần phát tiền trợ cấp hàng tháng cho người nghèo mà không cần hướng dẫn họ làm ăn.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 6. Đọc đoạn thông tin sau:\n“Công ty X là doanh nghiệp chuyên sản xuất vật liệu xây dựng. Trong quá trình hoạt động, công ty luôn tuân thủ nghiêm ngặt các quy định về an toàn vệ sinh lao động, trang bị đầy đủ đồ bảo hộ cho công nhân và đóng thuế đầy đủ, đúng hạn. Ngoài ra, hàng năm công ty đều trích quỹ phúc lợi trao học bổng cho học sinh nghèo vượt khó tại địa phương.”\n\nÝ a) Trách nhiệm xã hội của doanh nghiệp chỉ bao gồm trách nhiệm pháp lí và trách nhiệm nhân văn.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 6 (tiếp). Đọc đoạn thông tin sau:\n“Công ty X là doanh nghiệp chuyên sản xuất vật liệu xây dựng. Trong quá trình hoạt động, công ty luôn tuân thủ nghiêm ngặt các quy định về an toàn vệ sinh lao động, trang bị đầy đủ đồ bảo hộ cho công nhân và đóng thuế đầy đủ, đúng hạn. Ngoài ra, hàng năm công ty đều trích quỹ phúc lợi trao học bổng cho học sinh nghèo vượt khó tại địa phương.”\n\nÝ b) Trang bị đầy đủ đồ bảo hộ lao động và tuân thủ an toàn vệ sinh lao động là trách nhiệm pháp lí của công ty X.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 6 (tiếp). Đọc đoạn thông tin sau:\n“Công ty X là doanh nghiệp chuyên sản xuất vật liệu xây dựng. Trong quá trình hoạt động, công ty luôn tuân thủ nghiêm ngặt các quy định về an toàn vệ sinh lao động, trang bị đầy đủ đồ bảo hộ cho công nhân và đóng thuế đầy đủ, đúng hạn. Ngoài ra, hàng năm công ty đều trích quỹ phúc lợi trao học bổng cho học sinh nghèo vượt khó tại địa phương.”\n\nÝ c) Trao học bổng cho học sinh nghèo vượt khó tại địa phương thể hiện trách nhiệm nhân văn của công ty X.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 6 (tiếp). Đọc đoạn thông tin sau:\n“Công ty X là doanh nghiệp chuyên sản xuất vật liệu xây dựng. Trong quá trình hoạt động, công ty luôn tuân thủ nghiêm ngặt các quy định về an toàn vệ sinh lao động, trang bị đầy đủ đồ bảo hộ cho công nhân và đóng thuế đầy đủ, đúng hạn. Ngoài ra, hàng năm công ty đều trích quỹ phúc lợi trao học bổng cho học sinh nghèo vượt khó tại địa phương.”\n\nÝ d) Những việc làm của công ty X không chỉ bảo vệ quyền lợi người lao động, hỗ trợ cộng đồng mà còn góp phần nâng cao uy tín thương hiệu của công ty.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 7. Đọc đoạn thông tin sau:\n“Hệ thống bảo hiểm xã hội được quan tâm phát triển với nội dung và hình thức ngày càng phong phú, nhằm chia sẻ rủi ro và trợ giúp thiết thực cho những người tham gia. Đặc biệt, Nhà nước đã thực hiện chính sách bảo hiểm y tế miễn phí cho trẻ em dưới 6 tuổi, một số đối tượng chính sách, người nghèo và hỗ trợ bảo hiểm y tế cho các hộ cận nghèo. Bên cạnh đó, kinh phí trợ giúp thường xuyên từ ngân sách nhà nước cho các đối tượng yếu thế ngày càng tăng.”\n\nÝ a) Bảo hiểm xã hội, bảo hiểm y tế và bảo hiểm thất nghiệp là các nội dung thuộc chính sách về bảo hiểm trong hệ thống an sinh xã hội.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 7 (tiếp). Đọc đoạn thông tin sau:\n“Hệ thống bảo hiểm xã hội được quan tâm phát triển với nội dung và hình thức ngày càng phong phú, nhằm chia sẻ rủi ro và trợ giúp thiết thực cho những người tham gia. Đặc biệt, Nhà nước đã thực hiện chính sách bảo hiểm y tế miễn phí cho trẻ em dưới 6 tuổi, một số đối tượng chính sách, người nghèo và hỗ trợ bảo hiểm y tế cho các hộ cận nghèo. Bên cạnh đó, kinh phí trợ giúp thường xuyên từ ngân sách nhà nước cho các đối tượng yếu thế ngày càng tăng.”\n\nÝ b) Chính sách hỗ trợ bảo hiểm y tế cho người nghèo, cận nghèo sẽ làm gia tăng sự bất bình đẳng trong chăm sóc sức khỏe.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 7 (tiếp). Đọc đoạn thông tin sau:\n“Hệ thống bảo hiểm xã hội được quan tâm phát triển với nội dung và hình thức ngày càng phong phú, nhằm chia sẻ rủi ro và trợ giúp thiết thực cho những người tham gia. Đặc biệt, Nhà nước đã thực hiện chính sách bảo hiểm y tế miễn phí cho trẻ em dưới 6 tuổi, một số đối tượng chính sách, người nghèo và hỗ trợ bảo hiểm y tế cho các hộ cận nghèo. Bên cạnh đó, kinh phí trợ giúp thường xuyên từ ngân sách nhà nước cho các đối tượng yếu thế ngày càng tăng.”\n\nÝ c) Tham gia bảo hiểm xã hội tự nguyện và bảo hiểm y tế hộ gia đình là cách thức thiết thực để mỗi công dân tự bảo vệ bản thân trước các rủi ro trong cuộc sống.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 7 (tiếp). Đọc đoạn thông tin sau:\n“Hệ thống bảo hiểm xã hội được quan tâm phát triển với nội dung và hình thức ngày càng phong phú, nhằm chia sẻ rủi ro và trợ giúp thiết thực cho những người tham gia. Đặc biệt, Nhà nước đã thực hiện chính sách bảo hiểm y tế miễn phí cho trẻ em dưới 6 tuổi, một số đối tượng chính sách, người nghèo và hỗ trợ bảo hiểm y tế cho các hộ cận nghèo. Bên cạnh đó, kinh phí trợ giúp thường xuyên từ ngân sách nhà nước cho các đối tượng yếu thế ngày càng tăng.”\n\nÝ d) Trợ giúp xã hội chỉ thực hiện dưới hình thức trợ cấp thường xuyên, không có trợ cấp đột xuất.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 8. Đọc đoạn thông tin sau:\n“Cuối năm là thời điểm công việc bận rộn, nhiều gia đình chủ tâm hơn trong việc chuẩn bị mâm cỗ cúng tất niên, giao thừa. Tận dụng điều kiện này cũng như phát huy tay nghề nấu ăn ngon của mình, chị T mở cơ sở chuyên cung cấp dịch vụ mâm cỗ cúng trọn gói. Khách hàng của chị rất đa dạng, từ nhân viên văn phòng đến các tiểu thương bận rộn. Nhờ đảm bảo vệ sinh an toàn thực phẩm và quảng bá tốt trên mạng xã hội, cơ sở của chị T rất phát triển.”\n\nÝ a) Để duy trì hoạt động kinh doanh ổn định quanh năm, chị T nên nghiên cứu mở rộng thêm các dịch vụ ẩm thực phù hợp với nhu cầu thường ngày của khách hàng.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 8 (tiếp). Đọc đoạn thông tin sau:\n“Cuối năm là thời điểm công việc bận rộn, nhiều gia đình chủ tâm hơn trong việc chuẩn bị mâm cỗ cúng tất niên, giao thừa. Tận dụng điều kiện này cũng như phát huy tay nghề nấu ăn ngon của mình, chị T mở cơ sở chuyên cung cấp dịch vụ mâm cỗ cúng trọn gói. Khách hàng của chị rất đa dạng, từ nhân viên văn phòng đến các tiểu thương bận rộn. Nhờ đảm bảo vệ sinh an toàn thực phẩm và quảng bá tốt trên mạng xã hội, cơ sở của chị T rất phát triển.”\n\nÝ b) Việc tận dụng mạng xã hội để giới thiệu sản phẩm là một biện pháp trong kế hoạch bán hàng, tiếp thị của chị T.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 8 (tiếp). Đọc đoạn thông tin sau:\n“Cuối năm là thời điểm công việc bận rộn, nhiều gia đình chủ tâm hơn trong việc chuẩn bị mâm cỗ cúng tất niên, giao thừa. Tận dụng điều kiện này cũng như phát huy tay nghề nấu ăn ngon của mình, chị T mở cơ sở chuyên cung cấp dịch vụ mâm cỗ cúng trọn gói. Khách hàng của chị rất đa dạng, từ nhân viên văn phòng đến các tiểu thương bận rộn. Nhờ đảm bảo vệ sinh an toàn thực phẩm và quảng bá tốt trên mạng xã hội, cơ sở của chị T rất phát triển.”\n\nÝ c) Cung cấp dịch vụ mâm cỗ cúng trọn gói dịp cuối năm là ý tưởng kinh doanh xuất phát từ nhu cầu thực tế của thị trường và lợi thế tay nghề của chị T.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 8 (tiếp). Đọc đoạn thông tin sau:\n“Cuối năm là thời điểm công việc bận rộn, nhiều gia đình chủ tâm hơn trong việc chuẩn bị mâm cỗ cúng tất niên, giao thừa. Tận dụng điều kiện này cũng như phát huy tay nghề nấu ăn ngon của mình, chị T mở cơ sở chuyên cung cấp dịch vụ mâm cỗ cúng trọn gói. Khách hàng của chị rất đa dạng, từ nhân viên văn phòng đến các tiểu thương bận rộn. Nhờ đảm bảo vệ sinh an toàn thực phẩm và quảng bá tốt trên mạng xã hội, cơ sở của chị T rất phát triển.”\n\nÝ d) Khi lập kế hoạch kinh doanh, chị T không cần quan tâm đến rủi ro biến động giá thực phẩm hay sự thu hẹp thị trường sau dịp Tết.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 9. Đọc đoạn thông tin sau:\n“Là doanh nghiệp hoạt động trong lĩnh vực sản xuất hàng tiêu dùng, công ty H luôn tạo mọi điều kiện để nhân viên công ty được làm việc trong một môi trường an toàn, thân thiện. Công ty đã xây dựng các chính sách đãi ngộ hợp lí, thoả đáng cho đội ngũ nhân viên, như chế độ lương thưởng kịp thời, đóng đầy đủ bảo hiểm xã hội, thăm hỏi nhân viên và thân nhân của họ khi ốm đau, hiếu hỉ.”\n\nÝ a) Việc tạo môi trường làm việc an toàn, thân thiện và trả lương thưởng xứng đáng thể hiện trách nhiệm kinh tế và đạo đức của công ty H.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 9 (tiếp). Đọc đoạn thông tin sau:\n“Là doanh nghiệp hoạt động trong lĩnh vực sản xuất hàng tiêu dùng, công ty H luôn tạo mọi điều kiện để nhân viên công ty được làm việc trong một môi trường an toàn, thân thiện. Công ty đã xây dựng các chính sách đãi ngộ hợp lí, thoả đáng cho đội ngũ nhân viên, như chế độ lương thưởng kịp thời, đóng đầy đủ bảo hiểm xã hội, thăm hỏi nhân viên và thân nhân của họ khi ốm đau, hiếu hỉ.”\n\nÝ b) Hoạt động thăm hỏi nhân viên và thân nhân của họ khi ốm đau là quy định bắt buộc trong Luật Lao động.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 9 (tiếp). Đọc đoạn thông tin sau:\n“Là doanh nghiệp hoạt động trong lĩnh vực sản xuất hàng tiêu dùng, công ty H luôn tạo mọi điều kiện để nhân viên công ty được làm việc trong một môi trường an toàn, thân thiện. Công ty đã xây dựng các chính sách đãi ngộ hợp lí, thoả đáng cho đội ngũ nhân viên, như chế độ lương thưởng kịp thời, đóng đầy đủ bảo hiểm xã hội, thăm hỏi nhân viên và thân nhân của họ khi ốm đau, hiếu hỉ.”\n\nÝ c) Đóng đầy đủ bảo hiểm xã hội cho người lao động là thực hiện trách nhiệm pháp lí của doanh nghiệp.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 9 (tiếp). Đọc đoạn thông tin sau:\n“Là doanh nghiệp hoạt động trong lĩnh vực sản xuất hàng tiêu dùng, công ty H luôn tạo mọi điều kiện để nhân viên công ty được làm việc trong một môi trường an toàn, thân thiện. Công ty đã xây dựng các chính sách đãi ngộ hợp lí, thoả đáng cho đội ngũ nhân viên, như chế độ lương thưởng kịp thời, đóng đầy đủ bảo hiểm xã hội, thăm hỏi nhân viên và thân nhân của họ khi ốm đau, hiếu hỉ.”\n\nÝ d) Chính sách đãi ngộ tốt của công ty H sẽ giúp người lao động yên tâm gắn bó, từ đó nâng cao năng suất lao động và uy tín cho doanh nghiệp.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 10. Đọc đoạn thông tin sau:\n“Vợ chồng chị H có tổng thu nhập từ 40 – 60 triệu đồng/tháng. Hai vợ chồng xác định ngoài việc nuôi hai con ăn học, cần phải tiết kiệm để sau 3 năm nữa sẽ mua được căn hộ chung cư. Chị H áp dụng quy tắc 50/30/20: 50% dành cho chi tiêu thiết yếu (ăn uống, điện nước, học phí); 30% dành cho các mục tiêu tài chính (tiết kiệm mua nhà, quỹ dự phòng); 20% dành cho chi tiêu cá nhân và giải trí. Cuối mỗi tháng, chị tổng hợp chi tiêu thực tế so sánh với kế hoạch để điều chỉnh cho tháng sau.”\n\nÝ a) Việc cuối mỗi tháng đối chiếu chi tiêu thực tế với kế hoạch giúp gia đình chị H kiểm soát tốt dòng tiền và kịp thời điều chỉnh những khoản chi chưa hợp lí.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 10 (tiếp). Đọc đoạn thông tin sau:\n“Vợ chồng chị H có tổng thu nhập từ 40 – 60 triệu đồng/tháng. Hai vợ chồng xác định ngoài việc nuôi hai con ăn học, cần phải tiết kiệm để sau 3 năm nữa sẽ mua được căn hộ chung cư. Chị H áp dụng quy tắc 50/30/20: 50% dành cho chi tiêu thiết yếu (ăn uống, điện nước, học phí); 30% dành cho các mục tiêu tài chính (tiết kiệm mua nhà, quỹ dự phòng); 20% dành cho chi tiêu cá nhân và giải trí. Cuối mỗi tháng, chị tổng hợp chi tiêu thực tế so sánh với kế hoạch để điều chỉnh cho tháng sau.”\n\nÝ b) Quy tắc 50/30/20 là một phương pháp phân bổ tỷ lệ các khoản thu, chi khoa học và phổ biến.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 10 (tiếp). Đọc đoạn thông tin sau:\n“Vợ chồng chị H có tổng thu nhập từ 40 – 60 triệu đồng/tháng. Hai vợ chồng xác định ngoài việc nuôi hai con ăn học, cần phải tiết kiệm để sau 3 năm nữa sẽ mua được căn hộ chung cư. Chị H áp dụng quy tắc 50/30/20: 50% dành cho chi tiêu thiết yếu (ăn uống, điện nước, học phí); 30% dành cho các mục tiêu tài chính (tiết kiệm mua nhà, quỹ dự phòng); 20% dành cho chi tiêu cá nhân và giải trí. Cuối mỗi tháng, chị tổng hợp chi tiêu thực tế so sánh với kế hoạch để điều chỉnh cho tháng sau.”\n\nÝ c) Tổng thu nhập 40 – 60 triệu đồng/tháng là căn cứ quan trọng để vợ chồng chị H xây dựng kế hoạch tài chính và xác định mục tiêu mua nhà.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 10 (tiếp). Đọc đoạn thông tin sau:\n“Vợ chồng chị H có tổng thu nhập từ 40 – 60 triệu đồng/tháng. Hai vợ chồng xác định ngoài việc nuôi hai con ăn học, cần phải tiết kiệm để sau 3 năm nữa sẽ mua được căn hộ chung cư. Chị H áp dụng quy tắc 50/30/20: 50% dành cho chi tiêu thiết yếu (ăn uống, điện nước, học phí); 30% dành cho các mục tiêu tài chính (tiết kiệm mua nhà, quỹ dự phòng); 20% dành cho chi tiêu cá nhân và giải trí. Cuối mỗi tháng, chị tổng hợp chi tiêu thực tế so sánh với kế hoạch để điều chỉnh cho tháng sau.”\n\nÝ d) Tiền học phí cho hai con của vợ chồng chị H thuộc nhóm chi tiêu không thiết yếu.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 11. Đọc đoạn thông tin sau:\n“Với niềm yêu thích ngành công nghiệp ô tô, ngay từ khi còn là sinh viên, ông M đã ấp ủ ý tưởng lắp ráp và kinh doanh ô tô mang thương hiệu Việt Nam. Sau thời gian làm việc tích lũy kinh nghiệm, ông nhận thấy thị trường ô tô Việt Nam nhu cầu của người dân rất cao, Nhà nước lại có nhiều chính sách ưu đãi phát triển công nghiệp ô tô. Ông đã huy động vốn, vạch ra chiến lược kinh doanh bài bản, xây dựng hệ thống quản lí chuyên nghiệp để từng bước đưa thương hiệu ô tô của mình đứng vững trên thị trường.”\n\nÝ a) Sự chuẩn bị kĩ lưỡng về kiến thức, kinh nghiệm và chiến lược kinh doanh là yếu tố quan trọng giúp ông M hiện thực hóa mục tiêu của mình.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 11 (tiếp). Đọc đoạn thông tin sau:\n“Với niềm yêu thích ngành công nghiệp ô tô, ngay từ khi còn là sinh viên, ông M đã ấp ủ ý tưởng lắp ráp và kinh doanh ô tô mang thương hiệu Việt Nam. Sau thời gian làm việc tích lũy kinh nghiệm, ông nhận thấy thị trường ô tô Việt Nam nhu cầu của người dân rất cao, Nhà nước lại có nhiều chính sách ưu đãi phát triển công nghiệp ô tô. Ông đã huy động vốn, vạch ra chiến lược kinh doanh bài bản, xây dựng hệ thống quản lí chuyên nghiệp để từng bước đưa thương hiệu ô tô của mình đứng vững trên thị trường.”\n\nÝ b) Một bản kế hoạch kinh doanh chỉ cần có ý tưởng hay, không cần quan tâm đến chiến lược kinh doanh hay quản lí.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 11 (tiếp). Đọc đoạn thông tin sau:\n“Với niềm yêu thích ngành công nghiệp ô tô, ngay từ khi còn là sinh viên, ông M đã ấp ủ ý tưởng lắp ráp và kinh doanh ô tô mang thương hiệu Việt Nam. Sau thời gian làm việc tích lũy kinh nghiệm, ông nhận thấy thị trường ô tô Việt Nam nhu cầu của người dân rất cao, Nhà nước lại có nhiều chính sách ưu đãi phát triển công nghiệp ô tô. Ông đã huy động vốn, vạch ra chiến lược kinh doanh bài bản, xây dựng hệ thống quản lí chuyên nghiệp để từng bước đưa thương hiệu ô tô của mình đứng vững trên thị trường.”\n\nÝ c) Việc nhận thấy nhu cầu ô tô trong nước cao và có chính sách ưu đãi của Nhà nước thể hiện ông M đã phân tích tốt điều kiện thị trường và môi trường kinh doanh.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 11 (tiếp). Đọc đoạn thông tin sau:\n“Với niềm yêu thích ngành công nghiệp ô tô, ngay từ khi còn là sinh viên, ông M đã ấp ủ ý tưởng lắp ráp và kinh doanh ô tô mang thương hiệu Việt Nam. Sau thời gian làm việc tích lũy kinh nghiệm, ông nhận thấy thị trường ô tô Việt Nam nhu cầu của người dân rất cao, Nhà nước lại có nhiều chính sách ưu đãi phát triển công nghiệp ô tô. Ông đã huy động vốn, vạch ra chiến lược kinh doanh bài bản, xây dựng hệ thống quản lí chuyên nghiệp để từng bước đưa thương hiệu ô tô của mình đứng vững trên thị trường.”\n\nÝ d) Lắp ráp và kinh doanh ô tô mang thương hiệu Việt Nam là ý tưởng kinh doanh của ông M.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 12. Đọc đoạn thông tin sau:\n“Trong năm qua, Quỹ Bảo hiểm xã hội và Quỹ Bảo hiểm thất nghiệp đã kịp thời chi trả chế độ ốm đau, thai sản, hưu trí và trợ cấp thất nghiệp cho hàng triệu người lao động. Đồng thời, thông qua các trung tâm dịch vụ việc làm, hàng trăm nghìn lao động thất nghiệp đã được tư vấn, giới thiệu việc làm mới và hỗ trợ học nghề miễn phí để sớm quay trở lại thị trường lao động.”\n\nÝ a) Chi trả chế độ hưu trí, ốm đau, thai sản là nội dung của chính sách bảo hiểm xã hội.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 12 (tiếp). Đọc đoạn thông tin sau:\n“Trong năm qua, Quỹ Bảo hiểm xã hội và Quỹ Bảo hiểm thất nghiệp đã kịp thời chi trả chế độ ốm đau, thai sản, hưu trí và trợ cấp thất nghiệp cho hàng triệu người lao động. Đồng thời, thông qua các trung tâm dịch vụ việc làm, hàng trăm nghìn lao động thất nghiệp đã được tư vấn, giới thiệu việc làm mới và hỗ trợ học nghề miễn phí để sớm quay trở lại thị trường lao động.”\n\nÝ b) Người lao động nên chủ động tham gia bảo hiểm xã hội, bảo hiểm thất nghiệp đầy đủ để bảo vệ quyền lợi an sinh của bản thân.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 0
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 12 (tiếp). Đọc đoạn thông tin sau:\n“Trong năm qua, Quỹ Bảo hiểm xã hội và Quỹ Bảo hiểm thất nghiệp đã kịp thời chi trả chế độ ốm đau, thai sản, hưu trí và trợ cấp thất nghiệp cho hàng triệu người lao động. Đồng thời, thông qua các trung tâm dịch vụ việc làm, hàng trăm nghìn lao động thất nghiệp đã được tư vấn, giới thiệu việc làm mới và hỗ trợ học nghề miễn phí để sớm quay trở lại thị trường lao động.”\n\nÝ c) Chính sách bảo hiểm thất nghiệp chỉ có chức năng phát tiền trợ cấp, không hỗ trợ tìm kiếm việc làm mới.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      },
+      {
+        cauHoi: "PHẦN II. Trắc nghiệm Đúng/Sai — Câu 12 (tiếp). Đọc đoạn thông tin sau:\n“Trong năm qua, Quỹ Bảo hiểm xã hội và Quỹ Bảo hiểm thất nghiệp đã kịp thời chi trả chế độ ốm đau, thai sản, hưu trí và trợ cấp thất nghiệp cho hàng triệu người lao động. Đồng thời, thông qua các trung tâm dịch vụ việc làm, hàng trăm nghìn lao động thất nghiệp đã được tư vấn, giới thiệu việc làm mới và hỗ trợ học nghề miễn phí để sớm quay trở lại thị trường lao động.”\n\nÝ d) Hỗ trợ học nghề và giới thiệu việc làm cho người thất nghiệp thuộc chính sách trợ giúp xã hội đột xuất.",
+        luaChon: [
+          "Đúng",
+          "Sai"
+        ],
+        dapAnDung: 1
+      }
+    ];
+
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzXDBBd1FrtnpCUKu_Y1a4s3vT_mdHqp-tHiGJrcnHvA_RnY7yutfJZoBJSusc_cvkhsg/exec";
+
+    function guiDuLieuSheets(name, className, score = "") {
+      if (!WEB_APP_URL) return;
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name: name,
+          className: className,
+          score: score
+        })
+      })
+      .then(() => console.log("Đã đồng bộ dữ liệu lên Google Sheets"))
+      .catch((err) => console.error("Lỗi gửi dữ liệu:", err));
+    }
+
+    let viTri = 0;
+    let luaChon = new Array(dsCauHoi.length).fill(null);
+    let daGuiDiem = false;
+    const nhanDapAn = ["A", "B", "C", "D"];
+
+    function batDauLamBai() {
+      const nameInput = document.getElementById("student-name").value.trim();
+      const classInput = document.getElementById("student-class").value.trim();
+      const errorMsg = document.getElementById("error-msg");
+
+      if (!nameInput) {
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+      document.getElementById("welcome-overlay").style.display = "none";
+      document.getElementById("student-bar").style.display = "block";
+      document.getElementById("display-name").innerText = nameInput;
+      document.getElementById("display-class").innerText = classInput || "Chưa nhập";
+
+      guiDuLieuSheets(nameInput, classInput, "Bắt đầu làm bài");
+    }
+
+    function tinhDiem() {
+      let dung = 0;
+      for (let i = 0; i < dsCauHoi.length; i++) {
+        if (luaChon[i] === dsCauHoi[i].dapAnDung) {
+          dung++;
+        }
+      }
+      return dung;
+    }
+
+    function capNhatDiem() {
+      const dung = tinhDiem();
+      document.getElementById("diemSo").innerText = `Đúng: ${dung} / ${dsCauHoi.length}`;
+
+      const daTraLoiHet = luaChon.every((item) => item !== null);
+      if (daTraLoiHet && !daGuiDiem) {
+        const nameInput = document.getElementById("display-name").innerText.trim();
+        const classInput = document.getElementById("display-class").innerText.trim();
+        if (nameInput) {
+          daGuiDiem = true;
+          guiDuLieuSheets(nameInput, classInput, `${dung}/${dsCauHoi.length}`);
+        }
+      }
+    }
+
+    function hienThiCauHoi() {
+      const ch = dsCauHoi[viTri];
+      document.getElementById("tienDo").innerText = `Câu ${viTri + 1} / ${dsCauHoi.length}`;
+      document.getElementById("noiDungCauHoi").innerText = ch.cauHoi;
+
+      const dsDiv = document.getElementById("danhSachDapAn");
+      dsDiv.innerHTML = "";
+
+      const daChon = luaChon[viTri];
+
+      ch.luaChon.forEach((noiDung, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerText = `${nhanDapAn[idx]}. ${noiDung}`;
+
+        if (daChon !== null) {
+          btn.disabled = true;
+          if (idx === ch.dapAnDung) {
+            btn.classList.add("correct");
+          }
+          if (idx === daChon && idx !== ch.dapAnDung) {
+            btn.classList.add("wrong");
+          }
+          if (idx === daChon) {
+            btn.classList.add("selected");
+          }
+        }
+
+        btn.onclick = () => chonDapAn(idx);
+        dsDiv.appendChild(btn);
+      });
+
+      document.getElementById("btnTruoc").disabled = viTri === 0;
+      document.getElementById("btnSau").disabled = viTri === dsCauHoi.length - 1;
+      capNhatDiem();
+    }
+
+    function chonDapAn(idx) {
+      if (luaChon[viTri] !== null) return;
+      luaChon[viTri] = idx;
+      hienThiCauHoi();
+    }
+
+    function cauTruoc() {
+      if (viTri > 0) {
+        viTri--;
+        hienThiCauHoi();
+      }
+    }
+
+    function cauSau() {
+      if (viTri < dsCauHoi.length - 1) {
+        viTri++;
+        hienThiCauHoi();
+      }
+    }
+
+    function lamLai() {
+      viTri = 0;
+      luaChon = new Array(dsCauHoi.length).fill(null);
+      daGuiDiem = false;
+      hienThiCauHoi();
+    }
+
+    hienThiCauHoi();
+  </script>
+</body>
+</html>
